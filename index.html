@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TRASHY™ — Don't Be a Dumpster Fire</title>
+  <meta name="description" content="TRASHY™ — never forget trash day again. Randy the Trash Panda has your bins covered. 🦝"/>
+  <meta property="og:title" content="TRASHY™"/>
+  <meta property="og:description" content="Never forget garbage day again 🗑️🦝"/>
+  <meta property="og:type" content="website"/>
+  <meta name="theme-color" content="#0A0A0A"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --black: #0A0A0A;
+      --green: #39FF14;
+      --green-dim: #1a7a08;
+      --white: #F2F2F2;
+      --gray: #888;
+      --card: #111111;
+      --border: #222;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* NOISE OVERLAY */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.4;
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.05em;
+      color: var(--white);
+    }
+
+    .nav-logo span { color: var(--green); }
+
+    nav a {
+      color: var(--gray);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-family: 'DM Mono', monospace;
+      letter-spacing: 0.05em;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--green); }
+
+    /* HERO */
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(57,255,20,0.07) 0%, transparent 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .panda-emoji {
+      font-size: 5rem;
+      margin-bottom: 1.5rem;
+      display: block;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 14vw, 9rem);
+      line-height: 0.9;
+      letter-spacing: 0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero h1 span { color: var(--green); }
+
+    .hero-sub {
+      font-family: 'DM Mono', monospace;
+      font-size: clamp(0.75rem, 2vw, 1rem);
+      color: var(--gray);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-desc {
+      max-width: 480px;
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: #ccc;
+      margin-bottom: 3rem;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: var(--black);
+      font-family: 'DM Mono', monospace;
+      font-weight: 500;
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.9rem 2rem;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(57,255,20,0.3);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--white);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.9rem 2rem;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-ghost:hover { border-color: var(--green); color: var(--green); }
+
+    /* HOW IT WORKS */
+    .section {
+      padding: 6rem 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 1rem;
+    }
+
+    .section h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      line-height: 1;
+      margin-bottom: 3rem;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .step {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 2rem;
+      position: relative;
+      transition: border-color 0.2s;
+    }
+
+    .step:hover { border-color: var(--green-dim); }
+
+    .step-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.5rem;
+      color: var(--green);
+      opacity: 0.3;
+      line-height: 1;
+      margin-bottom: 0.75rem;
+    }
+
+    .step h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .step p {
+      font-size: 0.9rem;
+      color: var(--gray);
+      line-height: 1.6;
+    }
+
+    /* FEATURES */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      margin-top: 1rem;
+    }
+
+    .feature {
+      background: var(--black);
+      padding: 2rem;
+      transition: background 0.2s;
+    }
+
+    .feature:hover { background: var(--card); }
+
+    .feature-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+
+    .feature h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .feature p { font-size: 0.85rem; color: var(--gray); line-height: 1.6; }
+
+    /* RANDY CALLOUT */
+    .randy-section {
+      background: var(--green);
+      color: var(--black);
+      padding: 5rem 2rem;
+      text-align: center;
+    }
+
+    .randy-section h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 8vw, 6rem);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .randy-section p {
+      font-size: 1.1rem;
+      max-width: 500px;
+      margin: 0 auto 2.5rem;
+      opacity: 0.75;
+    }
+
+    .btn-dark {
+      background: var(--black);
+      color: var(--green);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.9rem 2rem;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform 0.15s;
+    }
+
+    .btn-dark:hover { transform: translateY(-2px); }
+
+    /* SUPPORT */
+    .support-section {
+      padding: 6rem 2rem;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .support-section h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      margin-bottom: 2rem;
+    }
+
+    .faq { border-top: 1px solid var(--border); }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem 0;
+    }
+
+    .faq-q {
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+    }
+
+    .faq-a {
+      font-size: 0.9rem;
+      color: var(--gray);
+      line-height: 1.7;
+    }
+
+    .contact-block {
+      margin-top: 3rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 2rem;
+    }
+
+    .contact-block p { font-size: 0.9rem; color: var(--gray); margin-bottom: 1rem; line-height: 1.7; }
+
+    .contact-block a {
+      color: var(--green);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    footer p {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--gray);
+      letter-spacing: 0.05em;
+    }
+
+    footer a { color: var(--gray); text-decoration: none; transition: color 0.2s; }
+    footer a:hover { color: var(--green); }
+
+    /* SCROLL REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 600px) {
+      nav { padding: 1rem; }
+      .section { padding: 4rem 1.25rem; }
+      .support-section { padding: 4rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">TRASHY<span>™</span></div>
+    <a href="#support">Support</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <span class="panda-emoji">🦝</span>
+    <h1>TRASHY<span>™</span></h1>
+    <p class="hero-sub">Don't be a dumpster fire</p>
+    <p class="hero-desc">Randy the Trash Panda lives in your phone. His entire job is making sure you never forget trash day again. He will yell at you. That's the deal.</p>
+    <div class="btn-group">
+      <a href="https://apps.apple.com/app/trashy" class="btn-primary">Download on App Store</a>
+      <a href="#support" class="btn-ghost">Get Support</a>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section reveal">
+    <p class="section-label">How it works</p>
+    <h2>Literally 3 Steps</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Set Your Pickup Days</h3>
+        <p>Tell Randy when the truck comes. Trash, recycling, whatever you've got.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>Allow Notifications</h3>
+        <p>Let Randy in. This is non-negotiable. It's literally his whole purpose.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Randy Handles It</h3>
+        <p>Night before pickup, Randy yells at you. Bins go out. Streak goes up.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section reveal" style="padding-top:0">
+    <p class="section-label">Features</p>
+    <h2>What Randy Does</h2>
+    <div class="features-grid">
+      <div class="feature">
+        <div class="feature-icon">🔔</div>
+        <h3>Night-Before Alerts</h3>
+        <p>Randy notifies you the evening before so you're never caught off guard in the morning.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🗑️</div>
+        <h3>Trash + Recycling</h3>
+        <p>Track separate pickup schedules for trash and recycling. Different days? No problem.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🔥</div>
+        <h3>Streak Tracking</h3>
+        <p>Build your streak. Keep Randy proud. Break it and face the consequences.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🚫</div>
+        <h3>No Account Required</h3>
+        <p>No sign-up. No subscription. No data harvesting. Just Randy and your bins.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RANDY CTA -->
+  <div class="randy-section reveal">
+    <span style="font-size:4rem;display:block;margin-bottom:1rem;">🦝</span>
+    <h2>RANDY IS WAITING</h2>
+    <p>He's been sitting in the App Store for five minutes. He's impatient. He has things to remind you about.</p>
+    <a href="https://apps.apple.com/app/trashy" class="btn-dark">Download Trashy Free</a>
+  </div>
+
+  <!-- SUPPORT -->
+  <section class="support-section reveal" id="support">
+    <p class="section-label">Support</p>
+    <h2>Need Help?</h2>
+
+    <div class="faq">
+      <div class="faq-item">
+        <p class="faq-q">Why am I not getting notifications?</p>
+        <p class="faq-a">Check that notifications are enabled for Trashy in your iPhone Settings → Notifications → Trashy. Make sure "Allow Notifications" is toggled on.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Can I set different days for trash and recycling?</p>
+        <p class="faq-a">Yes. Trashy supports separate schedules for trash and recycling pickup days.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">My streak reset. What happened?</p>
+        <p class="faq-a">Streaks reset if you miss confirming a pickup day. Randy tried to warn you.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Does Trashy collect my data?</p>
+        <p class="faq-a">No. Trashy requires no account, collects no personal data, and has no analytics tracking. Your schedule stays on your device.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Is Trashy free?</p>
+        <p class="faq-a">Yes. Free download, no subscription, no in-app purchases.</p>
+      </div>
+    </div>
+
+    <div class="contact-block">
+      <p>Still stuck? Randy can't help with this one — but a human can. Reach out and we'll get back to you within 48 hours.</p>
+      <a href="mailto:support@trashy.app">support@trashy.app</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 TRASHY™ — All rights reserved</p>
+    <div style="display:flex;gap:1.5rem;">
+      <a href="#support">Support</a>
+      <a href="mailto:support@trashy.app">Contact</a>
+    </div>
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+    }, { threshold: 0.1 });
+    reveals.forEach(r => observer.observe(r));
+  </script>
+
+</body>
+</html>
